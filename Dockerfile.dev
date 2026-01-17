@@ -1,0 +1,26 @@
+# =========================
+# Dockerfile.dev - Développement
+# =========================
+FROM eclipse-temurin:17-jdk-alpine
+
+WORKDIR /app
+
+# Copier Gradle Wrapper
+COPY gradlew .
+COPY gradle gradle
+COPY build.gradle settings.gradle ./
+
+# Rendre gradlew exécutable
+RUN chmod +x gradlew
+
+# Télécharger les dépendances
+RUN ./gradlew dependencies --no-daemon
+
+# Copier le code source
+COPY src src
+
+# Exposer le port
+EXPOSE 8080
+
+# Lancer l'application en mode dev
+CMD ["./gradlew", "bootRun", "--no-daemon", "-Dspring.profiles.active=dev"]

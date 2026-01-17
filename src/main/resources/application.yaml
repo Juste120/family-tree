@@ -1,3 +1,39 @@
 spring:
   application:
     name: family-tree
+
+  profiles:
+    active: ${SPRING_PROFILE:dev}
+
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${NEO4J_USERNAME:neo4j}
+      password: ${NEO4J_PASSWORD:password}
+
+  data:
+    neo4j:
+      database: ${NEO4J_DATABASE:neo4j}
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Documentation OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.example.familytree: DEBUG
+    org.springframework.data.neo4j: DEBUG
+    org.neo4j: INFO
+  pattern:
+    co

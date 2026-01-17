@@ -1,4 +1,4 @@
-package juste.family_tree;
+package juste.family_tree.sevice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
